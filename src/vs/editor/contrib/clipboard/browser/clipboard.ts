@@ -41,7 +41,7 @@ function registerCommand<T extends Command>(command: T): T {
 	return command;
 }
 
-export const CutAction = supportsCut ? registerCommand(new MultiCommand({
+export const CutAction = registerCommand(new MultiCommand({
 	id: 'editor.action.clipboardCutAction',
 	precondition: undefined,
 	kbOpts: (
@@ -76,9 +76,9 @@ export const CutAction = supportsCut ? registerCommand(new MultiCommand({
 		when: EditorContextKeys.writable,
 		order: 1,
 	}]
-})) : undefined;
+}));
 
-export const CopyAction = supportsCopy ? registerCommand(new MultiCommand({
+export const CopyAction = registerCommand(new MultiCommand({
 	id: 'editor.action.clipboardCopyAction',
 	precondition: undefined,
 	kbOpts: (
@@ -111,14 +111,14 @@ export const CopyAction = supportsCopy ? registerCommand(new MultiCommand({
 		title: nls.localize('actions.clipboard.copyLabel', "Copy"),
 		order: 2,
 	}]
-})) : undefined;
+}));
 
 MenuRegistry.appendMenuItem(MenuId.MenubarEditMenu, { submenu: MenuId.MenubarCopy, title: nls.localize2('copy as', "Copy As"), group: '2_ccp', order: 3 });
 MenuRegistry.appendMenuItem(MenuId.EditorContext, { submenu: MenuId.EditorContextCopy, title: nls.localize2('copy as', "Copy As"), group: CLIPBOARD_CONTEXT_MENU_GROUP, order: 3 });
 MenuRegistry.appendMenuItem(MenuId.EditorContext, { submenu: MenuId.EditorContextShare, title: nls.localize2('share', "Share"), group: '11_share', order: -1, when: ContextKeyExpr.and(ContextKeyExpr.notEquals('resourceScheme', 'output'), EditorContextKeys.editorTextFocus) });
 MenuRegistry.appendMenuItem(MenuId.ExplorerContext, { submenu: MenuId.ExplorerContextShare, title: nls.localize2('share', "Share"), group: '11_share', order: -1 });
 
-export const PasteAction = supportsPaste ? registerCommand(new MultiCommand({
+export const PasteAction = registerCommand(new MultiCommand({
 	id: 'editor.action.clipboardPasteAction',
 	precondition: undefined,
 	kbOpts: (
@@ -154,7 +154,7 @@ export const PasteAction = supportsPaste ? registerCommand(new MultiCommand({
 		when: EditorContextKeys.writable,
 		order: 4,
 	}]
-})) : undefined;
+}));
 
 class ExecCommandCopyWithSyntaxHighlightingAction extends EditorAction {
 
